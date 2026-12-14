@@ -12,12 +12,14 @@
     object-fit: contain;
 }
 
+/*Quan l'amplada de la pantalla és igual o inferior a 900 píxels, la galeria passa de 4 columnes a 2 columnes.*/
 @media (max-width: 900px) {
     .galeria {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
+/*Quan l'amplada de la pantalla és igual o inferior a 600 píxels, la galeria passa a tenir una sola columna, perquè les targetes es puguin veure millor en dispositius mòbils.*/
 @media (max-width: 600px) {
     .galeria {
         grid-template-columns: 1fr;

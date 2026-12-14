@@ -1,0 +1,31 @@
+
+button {
+  width: 100%;
+  padding: 16px 24px;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  background-color: #334155;
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.35);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* TASCA 2: ACCESSIBILITAT */
+
+/* Indicador de foco para navegar con el teclado */
+button:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 3px;
+}

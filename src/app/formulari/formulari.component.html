@@ -1,33 +1,57 @@
-<h2>Afegeix el teu Pokémon</h2>
 
-<label>Nom del Pokémon:</label>
-<input
-  type="text"
-  #nom
-  placeholder="Ex: Pikachu"
-  (input)="nomPokemon.set(nom.value)"
->
+<div class="pokemon-container">
+  <div class="pokemon-card">
 
-<label>Tipus:</label>
-<input
-  type="text"
-  #tipus
-  placeholder="Ex: Elèctric"
-  (input)="tipusPokemon.set(tipus.value)"
->
+    <h2>⚡ Afegeix el teu Pokémon</h2>
+    <p>Introdueix les dades del teu Pokémon</p>
 
-<label>HP:</label>
-<input
-  type="number"
-  #hp
-  placeholder="Ex: 100"
-  (input)="hpPokemon.set(+hp.value)"
->
+    <label for="nom">Nom del Pokémon</label>
+    <input
+      id="nom"
+      type="text"
+      #nom
+      placeholder="Ex: Pikachu"
+      (input)="nomPokemon.set(nom.value)"
+      aria-describedby="ajuda-nom"
+    >
+    <small id="ajuda-nom">Escriu el nom del teu Pokémon.</small>
 
-<!-- Component fill -->
-<app-dades
-  [nom]="nomPokemon()"
-  [tipus]="tipusPokemon()"
-  [hp]="hpPokemon()"
-  (confirmar)="mostrarPokemon($event)">
-</app-dades>
+    <label for="tipus">Tipus</label>
+    <input
+      id="tipus"
+      type="text"
+      #tipus
+      placeholder="Ex: Elèctric"
+      (input)="tipusPokemon.set(tipus.value)"
+    >
+
+    <label for="hp">HP</label>
+    <input
+      id="hp"
+      type="number"
+      #hp
+      placeholder="Ex: 100"
+      (input)="hpPokemon.set(+hp.value)"
+    >
+
+    <app-dades
+      [nom]="nomPokemon()"
+      [tipus]="tipusPokemon()"
+      [hp]="hpPokemon()"
+      (confirmar)="mostrarPokemon($event)">
+    </app-dades>
+
+    <div
+      class="pokemon-info"
+      [hidden]="!pokemon()"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <h3>El teu Pokémon</h3>
+      <p><strong>Nom:</strong> {{ pokemon()?.nom }}</p>
+      <p><strong>Tipus:</strong> {{ pokemon()?.tipus }}</p>
+      <p><strong>HP:</strong> {{ pokemon()?.hp }}</p>
+    </div>
+
+  </div>
+</div>

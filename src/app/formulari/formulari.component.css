@@ -1,0 +1,102 @@
+
+.pokemon-container {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.pokemon-card {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.12);
+}
+
+.pokemon-card h2 {
+  margin: 0;
+  color: #1e293b;
+}
+
+.pokemon-card p {
+  margin: 0 0 8px;
+  color: #64748b;
+}
+
+.pokemon-card label {
+  margin-top: 8px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.pokemon-card input {
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: #f8fafc;
+}
+
+.pokemon-card input:focus {
+  outline: none;
+  border-color: #475569;
+  box-shadow: 0 0 0 3px rgba(71, 85, 105, 0.2);
+}
+
+/* Botón "Anar al camp del nom": versión secundaria (contorno) */
+.pokemon-card > button {
+  margin-top: 12px;
+  padding: 12px 20px;
+  background-color: transparent;
+  color: #1e293b;
+  border: 2px solid #1e293b;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pokemon-card > button:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+/* Bloque de información */
+.pokemon-info {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #f1f5f9;
+  border-left: 4px solid #475569;
+  border-radius: 10px;
+}
+
+.pokemon-info h3 {
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.pokemon-info p {
+  margin: 4px 0;
+  color: #334155;
+}
+
+/* TASCA 2: ACCESSIBILITAT */
+
+/* Texto de ayuda del campo */
+small {
+  display: block;
+  margin-bottom: 12px;
+  color: #64748b;
+}
+
+/* Indicador visible al navegar con el teclado */
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 3px;
+}

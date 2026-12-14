@@ -1,3 +1,4 @@
+
 import { Component, signal } from '@angular/core';
 import { DadesComponent } from '../dades/dades.component';
 
@@ -6,7 +7,7 @@ import { DadesComponent } from '../dades/dades.component';
   standalone: true,
   imports: [DadesComponent],
   templateUrl: './formulari.component.html',
-  //styleUrl: './formulari.component.css'
+  styleUrl: './formulari.component.css'
 })
 export class FormulariComponent {
 
@@ -14,11 +15,17 @@ export class FormulariComponent {
   tipusPokemon = signal('');
   hpPokemon = signal(0);
 
-  mostrarPokemon(pokemon: {nom: string, tipus: string, hp: number}) {
-    alert(
-      'Nom: ' + pokemon.nom +
-      '\nTipus: ' + pokemon.tipus +
-      '\nHP: ' + pokemon.hp
-    );
+  pokemon = signal<{
+    nom: string;
+    tipus: string;
+    hp: number;
+  } | null>(null);
+
+  mostrarPokemon(dades: {
+    nom: string;
+    tipus: string;
+    hp: number;
+  }) {
+    this.pokemon.set(dades);
   }
 }
