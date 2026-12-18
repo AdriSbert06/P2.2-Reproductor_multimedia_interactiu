@@ -5,6 +5,7 @@ import { CardsComponent } from './app/cards/cards.component';
 import { AboutUsComponent } from './app/about-us/about-us.component';
 import { MultimediaComponent } from './app/multimedia/multimedia.component';
 import { InteractivitatComponent } from './app/interactivitat/interactivitat.component';
+import { ReproductorInteractiuComponent } from './app/reproductorInteractiu/reproductorInteractiu.component';
 
 export const routes: Routes = [
   {
@@ -27,5 +28,9 @@ export const routes: Routes = [
   {
     path: 'interactivitat',
     component: InteractivitatComponent
+  },
+  {
+    path: 'reproductorInteractiu',
+    component: ReproductorInteractiuComponent
   }
 ];
