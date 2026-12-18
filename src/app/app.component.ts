@@ -11,11 +11,11 @@ import { GalleryComponent } from './galeria/galeria.component';
   selector: 'app-root',
   standalone: true,
   imports: [
-    IniciComponent,
+    /*IniciComponent,*/
     HeaderComponent,
     FooterComponent,
     RouterOutlet,
-    GalleryComponent
+    /*GalleryComponent*/
   ],
   templateUrl: './app.component.html',
 })

@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  imports: [/*RouterLink, RouterLinkActive*/],
   selector: 'app-cards',
   standalone: true,
   styleUrl: './cards.component.css',

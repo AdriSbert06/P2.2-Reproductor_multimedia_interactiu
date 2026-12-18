@@ -12,7 +12,11 @@ a:hover {
     color: yellow;
 }
 
-.activo {
+a:focus-visible {
+    outline-color: #ffd54a;
+}
+
+.active {
     color:yellow;
     font-weight: bold;
     border-bottom: 2px solid yellow;

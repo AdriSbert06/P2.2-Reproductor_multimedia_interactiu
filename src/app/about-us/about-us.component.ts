@@ -3,7 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  imports: [/*RouterLink, RouterLinkActive*/],
   selector: 'app-about-us',
   standalone: true,
   styleUrl: './about-us.component.css',

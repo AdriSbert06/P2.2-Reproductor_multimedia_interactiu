@@ -24,8 +24,8 @@ button:active {
 
 /* TASCA 2: ACCESSIBILITAT */
 
-/* Indicador de foco para navegar con el teclado */
+/* Indicador de focus per navegar amb el teclat */
 button:focus-visible {
-  outline: 3px solid #ffd54a;
+  outline: 3px solid #1d4ed8;
   outline-offset: 3px;
 }

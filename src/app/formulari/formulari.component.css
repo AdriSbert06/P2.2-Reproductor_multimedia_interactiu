@@ -42,13 +42,14 @@
   background-color: #f8fafc;
 }
 
-.pokemon-card input:focus {
-  outline: none;
+.pokemon-card input:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
   border-color: #475569;
   box-shadow: 0 0 0 3px rgba(71, 85, 105, 0.2);
 }
 
-/* Botón "Anar al camp del nom": versión secundaria (contorno) */
+/* Botón "Anar al camp del nom": */
 .pokemon-card > button {
   margin-top: 12px;
   padding: 12px 20px;
@@ -66,7 +67,7 @@
   color: #ffffff;
 }
 
-/* Bloque de información */
+/* Bloc d'informació */
 .pokemon-info {
   margin-top: 16px;
   padding: 16px;
@@ -85,18 +86,10 @@
   color: #334155;
 }
 
-/* TASCA 2: ACCESSIBILITAT */
-
-/* Texto de ayuda del campo */
+/* Text d'ajuda al camp */
 small {
   display: block;
   margin-bottom: 12px;
   color: #64748b;
 }
 
-/* Indicador visible al navegar con el teclado */
-input:focus-visible,
-button:focus-visible {
-  outline: 3px solid #ffd54a;
-  outline-offset: 3px;
-}
