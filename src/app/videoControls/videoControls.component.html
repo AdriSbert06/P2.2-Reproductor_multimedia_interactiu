@@ -1,67 +1,166 @@
-<section class="bg-linear-to-b from-blue-50 to-yellow-50 px-6 py-12">
-
-    <div class="mx-auto max-w-4xl rounded-2xl bg-white p-8 shadow-xl">
-
-        <h2 id="titol-video" class="mb-8 text-center text-3xl font-extrabold text-blue-900">
+<section class="bg-linear-to-b from-blue-50 to-yellow-50 px-4 py-10 sm:px-6 sm:py-12">
+    <div class="mx-auto max-w-4xl rounded-2xl bg-white p-5 shadow-xl sm:p-8">
+        <h2 id="titol-video" class="mb-6 text-center text-2xl font-extrabold text-blue-900 sm:mb-8 sm:text-3xl">
             VÍDEO DE POKÉMON INTERACTIU
         </h2>
 
         <div class="overflow-hidden rounded-xl border-4 border-yellow-400 shadow-lg">
-
-            <video #videoControl_pokemon controls preload="metadata" class="w-full" aria-labelledby="titol-video">
+            <video #videoControl_pokemon controls preload="metadata" class="w-full" aria-labelledby="titol-video"
+                (loadedmetadata)="carregarDurada(videoControl_pokemon)"
+                (durationchange)="carregarDurada(videoControl_pokemon)"
+                (timeupdate)="actualitzarTemps(videoControl_pokemon)"
+                (seeked)="actualitzarTemps(videoControl_pokemon)"
+                (play)="controlarReproduccio(videoControl_pokemon)">
                 <source src="/video/videoControl_pokemon.mp4" type="video/mp4">
                 <source src="/video/videoControl_pokemon.webm" type="video/webm">
-                <track kind="captions" src="/video/subtitolsVideo.vtt"
-                    srclang="ca" label="Català" default>
+                <track kind="captions" src="/video/subtitolsControl.vtt" srclang="ca" label="Català" default>
                 El teu navegador no admet vídeos HTML5.
             </video>
-
         </div>
 
-        <div class="mt-6 flex flex-wrap justify-center gap-4">
-            <button type="button" (click)="videoControl_pokemon.play()"
-                class="inline-flex min-w-32 items-center justify-center rounded-xl bg-blue-700 px-6 py-3 font-bold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg active:translate-y-0 active:scale-95">
-                Reproduir
-            </button>
-            <button type="button" (click)="videoControl_pokemon.pause()"
-                class="inline-flex min-w-32 items-center justify-center rounded-xl border-2 border-blue-700 bg-white px-6 py-3 font-bold text-blue-700 shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-lg active:translate-y-0 active:scale-95">
-                Pausa
-            </button>
-            <button type="button" (click)="videoControl_pokemon.currentTime = 0"
-                class="inline-flex min-w-32 items-center justify-center rounded-xl border-2 border-blue-700 bg-white px-6 py-3 font-bold text-blue-700 shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-lg active:translate-y-0 active:scale-95">
-                Reiniciar
-            </button>
-            <button type="button" (click)="videoControl_pokemon.muted = !videoControl_pokemon.muted"
-                class="inline-flex min-w-32 items-center justify-center rounded-xl border-2 border-blue-700 bg-white px-6 py-3 font-bold text-blue-700 shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-lg active:translate-y-0 active:scale-95">
-                {{ videoControl_pokemon.muted ? 'Activar so' : 'Silenciar' }}
-            </button>
+        @if (preguntaPendent(); as pregunta) {
+            <section class="mt-5 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-5 shadow-sm"
+                aria-live="polite" aria-labelledby="pregunta-video">
+                <p class="mb-2 font-semibold text-blue-800">El vídeo s’ha pausat. Respon per continuar.</p>
+                <h3 id="pregunta-video" class="mb-4 text-lg font-bold text-blue-950">{{ pregunta.question }}</h3>
+                <div class="grid gap-2 sm:grid-cols-3">
+                    @for (resposta of pregunta.answers; track resposta; let i = $index) {
+                        <button type="button" (click)="respondre(i)" [disabled]="respostaSeleccionada() !== null"
+                            class="rounded-lg border border-blue-200 bg-white px-4 py-3 text-left font-medium text-blue-900 transition hover:border-blue-500 hover:bg-blue-50 disabled:cursor-default disabled:opacity-70">
+                            {{ resposta }}
+                        </button>
+                    }
+                </div>
+                @if (respostaSeleccionada() !== null) {
+                    @if (respostaSeleccionada() === pregunta.correctAnswer) {
+                        <p class="mt-4 font-semibold text-green-700">Correcte!</p>
+                    } @else {
+                        <p class="mt-4 font-semibold text-blue-800">
+                            Resposta incorrecta. La correcta és: {{ respostaCorrecta(pregunta) }}.
+                        </p>
+                    }
+                    <button type="button" (click)="continuarDespresDePregunta(videoControl_pokemon)"
+                        class="mt-4 rounded-xl bg-blue-700 px-5 py-3 font-bold text-white transition hover:bg-blue-800">
+                        Continuar el vídeo
+                    </button>
+                }
+            </section>
+        }
 
-            <label
-            >Progrés
-            <input
-                #progres
-                type="range"
-                min="0"
-                step="0.1"
-                [max]="durada()"
-                [value]="tempsActual()"
-                [disabled]="durada() === 0"
-                (input)="canviarTemps(videoControl_pokemon, progres.value)"
-            /></label>
-            <p>{{ tempsActual().toFixed(1) }} / {{ durada().toFixed(1) }} s</p>
+        <div class="mt-6 space-y-5">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <button type="button" (click)="reproduir(videoControl_pokemon)"
+                    class="flex min-h-12 items-center justify-center rounded-xl bg-blue-700 px-4 py-3 font-bold text-white shadow-sm transition hover:bg-blue-800 active:scale-95">
+                    Reproduir
+                </button>
+                <button type="button" (click)="videoControl_pokemon.pause()"
+                    class="flex min-h-12 items-center justify-center rounded-xl border-2 border-blue-700 bg-white px-4 py-3 font-bold text-blue-700 transition hover:bg-blue-50 active:scale-95">
+                    Pausa
+                </button>
+                <button type="button" (click)="reiniciar(videoControl_pokemon)"
+                    [disabled]="preguntaPendent() !== null"
+                    class="flex min-h-12 items-center justify-center rounded-xl border-2 border-blue-700 bg-white px-4 py-3 font-bold text-blue-700 transition hover:bg-blue-50 active:scale-95">
+                    Reiniciar
+                </button>
+                <button type="button" (click)="videoControl_pokemon.muted = !videoControl_pokemon.muted"
+                    class="flex min-h-12 items-center justify-center rounded-xl border-2 border-blue-700 bg-white px-4 py-3 font-bold text-blue-700 transition hover:bg-blue-50 active:scale-95">
+                    {{ videoControl_pokemon.muted ? 'Activar so' : 'Silenciar' }}
+                </button>
+            </div>
 
-            <label
-            >Volum
-            <input
-                #volum
-                type="range"
-                min="0"
-                max="1"
-                step="0.05"
-                value="1"
-                (input)="canviarVolum(videoControl_pokemon, volum.value)"
-            /></label>
+            <div class="rounded-xl bg-blue-50 p-4 sm:p-5">
+                <div class="mb-3 flex items-center justify-between gap-4 font-semibold text-blue-900">
+                    <label for="progres-video">Progrés</label>
+                    <span class="shrink-0 tabular-nums">
+                        {{ formatarTemps(tempsActual()) }} / {{ formatarTemps(durada()) }}
+                    </span>
+                </div>
+                <input
+                    #progres
+                    id="progres-video"
+                    type="range"
+                    min="0"
+                    step="0.1"
+                    [max]="durada()"
+                    [value]="tempsActual()"
+                    [disabled]="durada() === 0"
+                    (input)="canviarTemps(videoControl_pokemon, progres.value)"
+                    class="w-full cursor-pointer accent-blue-700 disabled:cursor-not-allowed"
+                />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div class="rounded-xl border border-blue-100 bg-white p-4">
+                    <label for="volum-video" class="mb-3 block font-semibold text-blue-900">Volum</label>
+                    <input
+                        #volum
+                        id="volum-video"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.05"
+                        value="1"
+                        (input)="canviarVolum(videoControl_pokemon, volum.value)"
+                        class="w-full cursor-pointer accent-blue-700"
+                    />
+                </div>
+
+                <div class="flex items-center rounded-xl border border-blue-100 bg-white p-4">
+                    <button type="button" (click)="canviarSubtitols(videoControl_pokemon)"
+                        [attr.aria-pressed]="subtitolsActius()"
+                        class="min-h-12 w-full rounded-xl border-2 border-blue-700 px-4 py-3 font-bold text-blue-700 transition hover:bg-blue-50 active:scale-95">
+                        Subtítols: {{ subtitolsActius() ? 'Activats' : 'Desactivats' }}
+                    </button>
+                </div>
+
+                <div class="rounded-xl border border-blue-100 bg-white p-4">
+                    <button type="button" (click)="menuVelocitatObert.set(!menuVelocitatObert())"
+                        [attr.aria-expanded]="menuVelocitatObert()"
+                        aria-controls="opcions-velocitat"
+                        aria-haspopup="true"
+                        class="min-h-12 w-full rounded-xl border-2 border-blue-700 px-4 py-3 font-bold text-blue-700 transition hover:bg-blue-50 active:scale-95">
+                        Velocitat x{{ formatarVelocitat(velocitatActual()) }}
+                    </button>
+                    @if (menuVelocitatObert()) {
+                        <div id="opcions-velocitat" class="mt-2 grid gap-1 rounded-xl border border-blue-100 bg-blue-50 p-2"
+                            aria-label="Velocitat de reproducció">
+                            <button type="button" (click)="canviarVelocitat(videoControl_pokemon, 0.5)"
+                                class="rounded-lg px-4 py-2 text-left font-medium text-blue-900 transition hover:bg-white">x0,5</button>
+                            <button type="button" (click)="canviarVelocitat(videoControl_pokemon, 1)"
+                                class="rounded-lg px-4 py-2 text-left font-medium text-blue-900 transition hover:bg-white">x1</button>
+                            <button type="button" (click)="canviarVelocitat(videoControl_pokemon, 1.5)"
+                                class="rounded-lg px-4 py-2 text-left font-medium text-blue-900 transition hover:bg-white">x1,5</button>
+                            <button type="button" (click)="canviarVelocitat(videoControl_pokemon, 2)"
+                                class="rounded-lg px-4 py-2 text-left font-medium text-blue-900 transition hover:bg-white">x2</button>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <section class="rounded-xl border border-blue-100 bg-white p-4 sm:p-5"
+                aria-labelledby="capitols-video">
+                <h3 id="capitols-video" class="mb-3 text-lg font-bold text-blue-950">Capítols i informació</h3>
+                <div class="grid gap-2 sm:grid-cols-3">
+                    @for (moment of moments; track moment.id) {
+                        <button type="button" (click)="anarACapitol(videoControl_pokemon, moment)"
+                            [attr.aria-pressed]="infoActual()?.id === moment.id"
+                            class="rounded-lg border border-blue-200 px-4 py-3 text-left text-blue-900 transition hover:border-blue-500 hover:bg-blue-50">
+                            <span class="block text-sm font-semibold text-blue-600">{{ formatarTemps(moment.time) }}</span>
+                            <span class="font-bold">{{ moment.chapter }}</span>
+                        </button>
+                    }
+                </div>
+                @if (infoActual(); as info) {
+                    <div class="mt-4 rounded-lg bg-blue-50 p-4" aria-live="polite">
+                        <h4 class="font-bold text-blue-950">{{ info.chapter }}</h4>
+                        <p class="mt-1 text-blue-900">{{ info.info }}</p>
+                    </div>
+                } @else {
+                    <p class="mt-4 text-sm text-gray-600">
+                        Selecciona un capítol o avança el vídeo per veure informació relacionada.
+                    </p>
+                }
+            </section>
         </div>
-
     </div>
 </section>
